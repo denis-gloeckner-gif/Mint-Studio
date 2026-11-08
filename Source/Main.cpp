@@ -172,7 +172,7 @@ public:
 
         formats.addDefaultFormats();
 
-        setSize(1100, 700);
+        setSize(1250, 850);
         setAudioChannels(0, 2);
     }
 
@@ -312,17 +312,116 @@ public:
         }
     }
 
+
     void paint(juce::Graphics& g) override
     {
-        g.fillAll(juce::Colour(0xff171a21));
+        const auto bg = juce::Colour(0xff171a21);
+        const auto panel = juce::Colour(0xff252c38);
+        const auto border = juce::Colour(0xff394352);
+        const auto green = juce::Colour(0xff43a77b);
 
-        g.setColour(juce::Colour(0xff252c38));
+        g.fillAll(bg);
+
+        auto bounds = getLocalBounds().reduced(15);
+
+        g.setColour(panel);
+        g.fillRoundedRectangle(bounds.toFloat(), 10.0f);
+
+        // Hintergrund und Trennlinien
+        g.setColour(border);
+        g.drawHorizontalLine(82, 25.0f, getWidth() - 25.0f);
+
+        // Playlist
+        const int playlistY = 555;
+        const int playlistHeight = 115;
+
+        g.setColour(juce::Colour(0xff202733));
         g.fillRoundedRectangle(
-            getLocalBounds().reduced(15).toFloat(), 12.0f);
+            25.0f, (float) playlistY,
+            (float) getWidth() - 50.0f,
+            (float) playlistHeight, 8.0f);
 
-        g.setColour(juce::Colour(0xff343e4d));
-        g.drawHorizontalLine(90, 25.0f, getWidth() - 25.0f);
-        g.drawHorizontalLine(170, 25.0f, getWidth() - 25.0f);
+        g.setColour(green);
+        g.setFont(juce::Font(17.0f, juce::Font::bold));
+        g.drawText("PLAYLIST / ARRANGEMENT",
+                   40, playlistY + 8,
+                   300, 25, juce::Justification::left);
+
+        const int labelWidth = 85;
+        const int gridX = 40 + labelWidth;
+        const int gridWidth = getWidth() - gridX - 45;
+        const int blockWidth = gridWidth / 8;
+
+        for (int row = 0; row < 3; ++row)
+        {
+            const int y = playlistY + 40 + row * 22;
+
+            g.setColour(juce::Colours::lightgrey);
+            g.setFont(12.0f);
+            g.drawText("Track " + juce::String(row + 1),
+                       40, y, labelWidth - 5, 18,
+                       juce::Justification::left);
+
+            g.setColour(border);
+            g.drawHorizontalLine(y + 18, gridX,
+                                 (float) getWidth() - 25.0f);
+
+            for (int col = 0; col < 8; ++col)
+            {
+                g.setColour(
+                    (row + col) % 2 == 0
+                    ? juce::Colour(0xff315c4b)
+                    : juce::Colour(0xff293d37));
+
+                g.fillRoundedRectangle(
+                    (float)(gridX + col * blockWidth + 2),
+                    (float)(y + 2),
+                    (float)(blockWidth - 5),
+                    14.0f, 3.0f);
+            }
+        }
+
+        // Mixer
+        const int mixerY = 685;
+
+        g.setColour(juce::Colour(0xff202733));
+        g.fillRoundedRectangle(
+            25.0f, (float)mixerY,
+            (float)getWidth() - 50.0f,
+            120.0f, 8.0f);
+
+        g.setColour(green);
+        g.setFont(juce::Font(17.0f, juce::Font::bold));
+        g.drawText("MIXER",
+                   40, mixerY + 7,
+                   200, 25, juce::Justification::left);
+
+        const juce::String channels[] = {
+            "MASTER", "KICK", "CLAP", "HI-HAT", "SNARE"
+        };
+
+        const int channelWidth = 105;
+
+        for (int i = 0; i < 5; ++i)
+        {
+            const int x = 45 + i * channelWidth;
+
+            g.setColour(panel);
+            g.fillRoundedRectangle(
+                (float)x, (float)(mixerY + 38),
+                85.0f, 70.0f, 5.0f);
+
+            g.setColour(green);
+            g.fillRoundedRectangle(
+                (float)(x + 37), (float)(mixerY + 48),
+                10.0f, 43.0f, 3.0f);
+
+            g.setColour(juce::Colours::white);
+            g.setFont(11.0f);
+            g.drawText(channels[i],
+                       x, mixerY + 91,
+                       85, 15, juce::Justification::centred);
+        }
     }
 
     void resized() override
@@ -330,11 +429,11 @@ public:
         auto area = getLocalBounds().reduced(30);
 
         title.setBounds(area.removeFromTop(38));
-        info.setBounds(area.removeFromTop(25));
+        info.setBounds(area.removeFromTop(22));
 
-        area.removeFromTop(12);
+        area.removeFromTop(8);
 
-        auto transport = area.removeFromTop(42);
+        auto transport = area.removeFromTop(40);
 
         playButton.setBounds(transport.removeFromLeft(85));
         transport.removeFromLeft(8);
@@ -345,13 +444,13 @@ public:
         transport.removeFromLeft(20);
         loadButton.setBounds(transport.removeFromLeft(130));
 
-        area.removeFromTop(12);
-        status.setBounds(area.removeFromTop(25));
-
-        area.removeFromTop(15);
-        rackTitle.setBounds(area.removeFromTop(35));
+        area.removeFromTop(8);
+        status.setBounds(area.removeFromTop(22));
 
         area.removeFromTop(12);
+        rackTitle.setBounds(area.removeFromTop(30));
+
+        area.removeFromTop(8);
 
         const int labelWidth = 90;
         const int gap = 5;
@@ -360,7 +459,7 @@ public:
 
         for (int row = 0; row < 4; ++row)
         {
-            auto line = area.removeFromTop(45);
+            auto line = area.removeFromTop(42);
 
             channelLabels[row].setBounds(
                 line.removeFromLeft(labelWidth));
@@ -377,10 +476,10 @@ public:
         }
 
         area.removeFromTop(12);
-        volume.setBounds(area.removeFromTop(30));
+        volume.setBounds(area.removeFromTop(28));
 
-        area.removeFromTop(15);
-        keyboard.setBounds(area.removeFromTop(100));
+        area.removeFromTop(12);
+        keyboard.setBounds(area.removeFromTop(80));
     }
 
 private:
@@ -524,7 +623,7 @@ public:
     {
         setUsingNativeTitleBar(true);
         setContentOwned(new MintStudio(), true);
-        centreWithSize(1100, 700);
+        centreWithSize(1250, 850);
         setVisible(true);
     }
 
