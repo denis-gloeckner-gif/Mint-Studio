@@ -1,10 +1,14 @@
+
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <juce_audio_processors/juce_audio_processors.h>
-#include <iostream>
+#include <array>
+#include <atomic>
+#include <memory>
+
 class PluginWindow : public juce::DocumentWindow
 {
 public:
-    PluginWindow(juce::AudioProcessorEditor* editor)
+    explicit PluginWindow(juce::AudioProcessorEditor* editor)
         : DocumentWindow("VST3 Instrument",
                          juce::Colour(0xff171a21),
                          allButtons)
@@ -19,7 +23,6 @@ public:
     {
         setVisible(false);
     }
-
 };
 
 class MintStudio : public juce::AudioAppComponent
@@ -27,43 +30,149 @@ class MintStudio : public juce::AudioAppComponent
 public:
     MintStudio()
         : keyboard(midiState,
-          juce::MidiKeyboardComponent::horizontalKeyboard)
+                   juce::MidiKeyboardComponent::horizontalKeyboard)
     {
+        setLookAndFeel(&lookAndFeel);
+
         title.setText("MintStudio", juce::dontSendNotification);
-        title.setFont(juce::Font(32.0f, juce::Font::bold));
+        title.setFont(juce::Font(30.0f, juce::Font::bold));
         title.setColour(juce::Label::textColourId,
-                        juce::Colours::white);
+                        juce::Colour(0xff79dca5));
         addAndMakeVisible(title);
 
-        info.setText("Linux DAW | VST3 | MIDI",
+        info.setText("DIGITAL AUDIO WORKSTATION | VERSION 0.2",
                      juce::dontSendNotification);
         info.setColour(juce::Label::textColourId,
                        juce::Colours::lightgrey);
         addAndMakeVisible(info);
 
-        addAndMakeVisible(loadButton);
-        loadButton.setButtonText("VST3 Instrument laden");
+        playButton.setButtonText("PLAY");
+        playButton.setColour(
+            juce::TextButton::buttonColourId,
+            juce::Colour(0xff267c57));
+        playButton.onClick = [this]
+        {
+            resetSequence.store(true);
+            playing.store(true);
+            status.setText("Sequencer läuft",
+                           juce::dontSendNotification);
+        };
+        addAndMakeVisible(playButton);
+
+        stopButton.setButtonText("STOP");
+        stopButton.onClick = [this]
+        {
+            playing.store(false);
+            status.setText("Sequencer gestoppt",
+                           juce::dontSendNotification);
+        };
+        addAndMakeVisible(stopButton);
+
+        bpmLabel.setText("BPM", juce::dontSendNotification);
+        bpmLabel.setColour(juce::Label::textColourId,
+                           juce::Colours::white);
+        addAndMakeVisible(bpmLabel);
+
+        bpmSlider.setRange(60.0, 200.0, 1.0);
+        bpmSlider.setValue(140.0);
+        bpmSlider.setTextBoxStyle(
+            juce::Slider::TextBoxRight, false, 65, 28);
+        bpmSlider.onValueChange = [this]
+        {
+            bpm.store(bpmSlider.getValue());
+        };
+        addAndMakeVisible(bpmSlider);
+
+        loadButton.setButtonText("VST3 LADEN");
         loadButton.onClick = [this] { loadPlugin(); };
+        addAndMakeVisible(loadButton);
 
-        addAndMakeVisible(keyboard);
-        keyboard.setAvailableRange(36, 96);
-
-        addAndMakeVisible(status);
-        status.setText("MintStudio ist bereit",
+        status.setText("MintStudio bereit",
                        juce::dontSendNotification);
         status.setColour(juce::Label::textColourId,
-                         juce::Colours::lightgreen);
+                         juce::Colour(0xff79dca5));
+        addAndMakeVisible(status);
 
-        addAndMakeVisible(volume);
-        volume.setRange(0.0, 1.0, 0.01);
-        volume.setValue(0.8);
-        volume.onValueChange = [this] {
-            gain.store((float) volume.getValue());
+        rackTitle.setText("CHANNEL RACK",
+                          juce::dontSendNotification);
+        rackTitle.setFont(juce::Font(20.0f, juce::Font::bold));
+        rackTitle.setColour(juce::Label::textColourId,
+                            juce::Colours::white);
+        addAndMakeVisible(rackTitle);
+
+        const juce::String names[] {
+            "KICK", "CLAP", "HI-HAT", "SNARE"
         };
 
-                formats.addDefaultFormats();
+        const juce::Colour colours[] {
+            juce::Colour(0xff43a77b),
+            juce::Colour(0xff9470ca),
+            juce::Colour(0xffc39443),
+            juce::Colour(0xff548bc7)
+        };
 
-        setSize(950, 560);
+        for (int row = 0; row < 4; ++row)
+        {
+            for (auto& step : steps[row]) step.store(false);
+
+            channelLabels[row].setText(
+                names[row], juce::dontSendNotification);
+            channelLabels[row].setColour(
+                juce::Label::textColourId,
+                juce::Colours::white);
+            addAndMakeVisible(channelLabels[row]);
+
+            for (int col = 0; col < 16; ++col)
+            {
+                auto button = std::make_unique<juce::TextButton>(
+                    juce::String(col + 1));
+
+                button->setClickingTogglesState(true);
+                button->setColour(
+                    juce::TextButton::buttonOnColourId,
+                    colours[row]);
+                button->setColour(
+                    juce::TextButton::buttonColourId,
+                    juce::Colour(0xff343e4d));
+
+                button->onClick = [this, row, col]
+                {
+                    steps[row][col].store(
+                        stepButtons[row][col]->getToggleState());
+                };
+
+                addAndMakeVisible(*button);
+                stepButtons[row][col] = std::move(button);
+            }
+        }
+
+        // Start-Pattern
+        for (int i : { 0, 4, 8, 12 })
+            setStep(0, i, true);
+
+        for (int i : { 4, 12 })
+            setStep(1, i, true);
+
+        for (int i : { 2, 6, 10, 14 })
+            setStep(2, i, true);
+
+        for (int i : { 4, 12 })
+            setStep(3, i, true);
+
+        volume.setRange(0.0, 1.0, 0.01);
+        volume.setValue(0.8);
+        volume.onValueChange = [this]
+        {
+            gain.store((float) volume.getValue());
+        };
+        addAndMakeVisible(volume);
+
+        keyboard.setAvailableRange(36, 96);
+        addAndMakeVisible(keyboard);
+
+        formats.addDefaultFormats();
+
+        setSize(1100, 700);
         setAudioChannels(0, 2);
     }
 
@@ -79,24 +188,29 @@ public:
             plugin->releaseResources();
 
         plugin.reset();
+        setLookAndFeel(nullptr);
     }
 
     void prepareToPlay(int samples, double rate) override
-{
-    sampleRate = rate;
-    blockSize = samples;
+    {
+        sampleRate = rate;
+        blockSize = samples;
+        audioClock.store(0);
+        resetSequence.store(true);
 
-    const juce::ScopedLock lock(pluginLock);
-    if (plugin)
-        plugin->prepareToPlay(rate, samples);
-}
+        const juce::ScopedLock lock(pluginLock);
 
-void releaseResources() override
-{
-    const juce::ScopedLock lock(pluginLock);
-    if (plugin)
-        plugin->releaseResources();
-}
+        if (plugin)
+            plugin->prepareToPlay(rate, samples);
+    }
+
+    void releaseResources() override
+    {
+        const juce::ScopedLock lock(pluginLock);
+
+        if (plugin)
+            plugin->releaseResources();
+    }
 
     void getNextAudioBlock(
         const juce::AudioSourceChannelInfo& info) override
@@ -107,13 +221,84 @@ void releaseResources() override
             info.buffer->getArrayOfWritePointers(),
             info.buffer->getNumChannels(),
             info.startSample,
-            info.numSamples
-        );
+            info.numSamples);
 
         juce::MidiBuffer midi;
+
         midiState.processNextMidiBuffer(
-            midi, 0, info.numSamples, true
-        );
+            midi, 0, info.numSamples, true);
+
+        const int64_t blockStart = audioClock.load();
+        const int64_t blockEnd = blockStart + info.numSamples;
+
+        if (resetSequence.exchange(false))
+        {
+            currentStep = 0;
+            nextStepSample = blockStart;
+
+            for (auto& noteOff : pendingNoteOff)
+                noteOff = -1;
+        }
+
+        if (playing.load() && sampleRate > 0.0)
+        {
+            const double stepLength =
+                sampleRate * 60.0 / bpm.load() / 4.0;
+
+            for (int row = 0; row < 4; ++row)
+            {
+                if (pendingNoteOff[row] >= blockStart
+                    && pendingNoteOff[row] < blockEnd)
+                {
+                    midi.addEvent(
+                        juce::MidiMessage::noteOff(
+                            1, drumNotes[row]),
+                        (int)(pendingNoteOff[row] - blockStart));
+
+                    pendingNoteOff[row] = -1;
+                }
+            }
+
+            while (nextStepSample < blockEnd)
+            {
+                const int offset =
+                    (int)(nextStepSample - blockStart);
+
+                for (int row = 0; row < 4; ++row)
+                {
+                    if (steps[row][currentStep].load())
+                    {
+                        midi.addEvent(
+                            juce::MidiMessage::noteOn(
+                                1, drumNotes[row],
+                                (juce::uint8)100),
+                            offset);
+
+                        pendingNoteOff[row] =
+                            nextStepSample +
+                            (int64_t)(stepLength * 0.45);
+                    }
+                }
+
+                currentStep = (currentStep + 1) % 16;
+                nextStepSample += (int64_t)stepLength;
+            }
+        }
+        else if (!playing.load())
+        {
+            for (int row = 0; row < 4; ++row)
+            {
+                if (pendingNoteOff[row] >= 0)
+                {
+                    midi.addEvent(
+                        juce::MidiMessage::noteOff(
+                            1, drumNotes[row]), 0);
+                    pendingNoteOff[row] = -1;
+                }
+            }
+        }
+
+        audioClock.store(blockEnd);
 
         const juce::ScopedLock lock(pluginLock);
 
@@ -122,46 +307,88 @@ void releaseResources() override
             plugin->processBlock(buffer, midi);
 
             for (int ch = 0; ch < buffer.getNumChannels(); ++ch)
-                buffer.applyGain(ch, 0, buffer.getNumSamples(),
-                                 gain.load());
+                buffer.applyGain(
+                    ch, 0, buffer.getNumSamples(), gain.load());
         }
     }
 
     void paint(juce::Graphics& g) override
     {
         g.fillAll(juce::Colour(0xff171a21));
+
         g.setColour(juce::Colour(0xff252c38));
         g.fillRoundedRectangle(
-            getLocalBounds().reduced(20).toFloat(), 12.0f
-        );
+            getLocalBounds().reduced(15).toFloat(), 12.0f);
+
+        g.setColour(juce::Colour(0xff343e4d));
+        g.drawHorizontalLine(90, 25.0f, getWidth() - 25.0f);
+        g.drawHorizontalLine(170, 25.0f, getWidth() - 25.0f);
     }
 
     void resized() override
     {
-        auto area = getLocalBounds().reduced(40);
+        auto area = getLocalBounds().reduced(30);
 
-        title.setBounds(area.removeFromTop(48));
-        info.setBounds(area.removeFromTop(30));
+        title.setBounds(area.removeFromTop(38));
+        info.setBounds(area.removeFromTop(25));
 
-        area.removeFromTop(20);
-        loadButton.setBounds(area.removeFromTop(42)
-                                  .removeFromLeft(260));
+        area.removeFromTop(12);
+
+        auto transport = area.removeFromTop(42);
+
+        playButton.setBounds(transport.removeFromLeft(85));
+        transport.removeFromLeft(8);
+        stopButton.setBounds(transport.removeFromLeft(85));
+        transport.removeFromLeft(25);
+        bpmLabel.setBounds(transport.removeFromLeft(40));
+        bpmSlider.setBounds(transport.removeFromLeft(150));
+        transport.removeFromLeft(20);
+        loadButton.setBounds(transport.removeFromLeft(130));
+
+        area.removeFromTop(12);
+        status.setBounds(area.removeFromTop(25));
 
         area.removeFromTop(15);
-        status.setBounds(area.removeFromTop(30));
+        rackTitle.setBounds(area.removeFromTop(35));
 
-        area.removeFromTop(20);
-        volume.setBounds(area.removeFromTop(35)
-                              .removeFromLeft(300));
+        area.removeFromTop(12);
 
-        area.removeFromTop(45);
-        keyboard.setBounds(area.removeFromTop(110));
+        const int labelWidth = 90;
+        const int gap = 5;
+        const int stepWidth =
+            (area.getWidth() - labelWidth - 15 * gap) / 16;
+
+        for (int row = 0; row < 4; ++row)
+        {
+            auto line = area.removeFromTop(45);
+
+            channelLabels[row].setBounds(
+                line.removeFromLeft(labelWidth));
+
+            for (int col = 0; col < 16; ++col)
+            {
+                stepButtons[row][col]->setBounds(
+                    line.removeFromLeft(stepWidth));
+
+                line.removeFromLeft(gap);
+            }
+
+            area.removeFromTop(4);
+        }
+
+        area.removeFromTop(12);
+        volume.setBounds(area.removeFromTop(30));
+
+        area.removeFromTop(15);
+        keyboard.setBounds(area.removeFromTop(100));
     }
 
 private:
-    juce::Label title, info, status;
-    juce::TextButton loadButton;
-    juce::Slider volume;
+    juce::Label title, info, status, rackTitle, bpmLabel;
+    juce::Label channelLabels[4];
+
+    juce::TextButton playButton, stopButton, loadButton;
+    juce::Slider bpmSlider, volume;
 
     juce::MidiKeyboardState midiState;
     juce::MidiKeyboardComponent keyboard;
@@ -171,9 +398,37 @@ private:
     std::unique_ptr<PluginWindow> pluginWindow;
     juce::CriticalSection pluginLock;
 
+    juce::LookAndFeel_V4 lookAndFeel;
+
+    std::array<std::array<std::atomic<bool>, 16>, 4> steps;
+    std::unique_ptr<juce::TextButton> stepButtons[4][16];
+
+    const int drumNotes[4] { 36, 39, 42, 38 };
+
+    std::array<int64_t, 4> pendingNoteOff {
+        -1, -1, -1, -1
+    };
+
+    std::atomic<bool> playing { false };
+    std::atomic<bool> resetSequence { true };
+    std::atomic<double> bpm { 140.0 };
     std::atomic<float> gain { 0.8f };
+    std::atomic<int64_t> audioClock { 0 };
+
     double sampleRate = 44100.0;
     int blockSize = 512;
+
+    int currentStep = 0;
+    int64_t nextStepSample = 0;
+
+    void setStep(int row, int col, bool enabled)
+    {
+        steps[row][col].store(enabled);
+
+        if (stepButtons[row][col])
+            stepButtons[row][col]->setToggleState(
+                enabled, juce::dontSendNotification);
+    }
 
 
     void loadPlugin()
@@ -181,9 +436,7 @@ private:
         auto chooser = std::make_shared<juce::FileChooser>(
             "VST3 Plugin-Ordner auswählen",
             juce::File::getSpecialLocation(
-                juce::File::userHomeDirectory
-            )
-        );
+                juce::File::userHomeDirectory));
 
         chooser->launchAsync(
             juce::FileBrowserComponent::canSelectDirectories,
@@ -193,8 +446,9 @@ private:
 
                 if (!file.isDirectory())
                 {
-                    status.setText("Kein Plugin-Ordner ausgewählt",
-                                   juce::dontSendNotification);
+                    status.setText(
+                        "Kein Plugin-Ordner ausgewählt",
+                        juce::dontSendNotification);
                     return;
                 }
 
@@ -206,66 +460,55 @@ private:
 
                     if (format->getName().containsIgnoreCase("VST3"))
                         format->findAllTypesForFile(
-                            descriptions, file.getFullPathName()
-                        );
+                            descriptions, file.getFullPathName());
                 }
 
                 if (descriptions.isEmpty())
                 {
-                    status.setText("Kein VST3 Plugin gefunden",
-                                   juce::dontSendNotification);
+                    status.setText(
+                        "Kein VST3 Plugin gefunden",
+                        juce::dontSendNotification);
                     return;
                 }
 
                 juce::String error;
 
                 auto instance = formats.createPluginInstance(
-                    *descriptions[0], sampleRate, blockSize, error
-                );
+                    *descriptions[0], sampleRate, blockSize, error);
 
                 if (!instance)
                 {
-                    status.setText("Plugin-Fehler: " + error,
-                                   juce::dontSendNotification);
+                    status.setText(
+                        "Plugin-Fehler: " + error,
+                        juce::dontSendNotification);
                     return;
                 }
 
                 {
-    const juce::ScopedLock lock(pluginLock);
+                    const juce::ScopedLock lock(pluginLock);
 
-    // Altes Plugin-Fenster zuerst schließen
-    pluginWindow.reset();
+                    pluginWindow.reset();
 
-    // Altes Plugin freigeben
-    if (plugin)
-        plugin->releaseResources();
+                    if (plugin)
+                        plugin->releaseResources();
 
-    plugin = std::move(instance);
-    plugin->prepareToPlay(sampleRate, blockSize);
-std::cout << "Plugin: " << plugin->getName() << std::endl;
-std::cout << "MIDI Eingang: "
-          << (plugin->acceptsMidi() ? "Ja" : "Nein") << std::endl;
-std::cout << "MIDI Ausgang: "
-          << (plugin->producesMidi() ? "Ja" : "Nein") << std::endl;
-std::cout << "Audio Ausgänge: "
-          << plugin->getTotalNumOutputChannels() << std::endl;
-    // Plugin-Oberfläche öffnen
-    if (plugin->hasEditor())
-    {
-        auto* editor = plugin->createEditor();
+                    plugin = std::move(instance);
+                    plugin->prepareToPlay(sampleRate, blockSize);
 
-        if (editor != nullptr)
-            pluginWindow = std::make_unique<PluginWindow>(editor);
-    }
-}
-                    
+                    if (plugin->hasEditor())
+                    {
+                        auto* editor = plugin->createEditor();
+
+                        if (editor != nullptr)
+                            pluginWindow =
+                                std::make_unique<PluginWindow>(editor);
+                    }
+                }
 
                 status.setText(
                     "VST3 geladen: " + descriptions[0]->name,
-                    juce::dontSendNotification
-                );
-            }
-        );
+                    juce::dontSendNotification);
+            });
     }
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MintStudio)
@@ -280,8 +523,8 @@ public:
                          allButtons)
     {
         setUsingNativeTitleBar(true);
-        setContentOwned(new MintStudio(), true);       
-        centreWithSize(950, 560);
+        setContentOwned(new MintStudio(), true);
+        centreWithSize(1100, 700);
         setVisible(true);
     }
 
@@ -301,7 +544,7 @@ public:
 
     const juce::String getApplicationVersion() override
     {
-        return "0.1.0";
+        return "0.2.0";
     }
 
     void initialise(const juce::String&) override
