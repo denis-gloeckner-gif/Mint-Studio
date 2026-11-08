@@ -1,0 +1,5 @@
+/build/
+/Source/*.save
+/Source/*.save.*
+/backup-*/
+download.log
