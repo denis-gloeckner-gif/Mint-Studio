@@ -26,7 +26,7 @@ public:
         for (auto& note : noteLengths)
             for (auto& step : note)
                 step.store(1.0f);
-        setTooltip("Klicke in das Raster, um MIDI-Noten zu setzen oder zu entfernen. Ctrl+Z macht Piano-Roll-Bearbeitungen rückgängig, Ctrl+Y stellt sie wieder her. Mausrad ändert die Velocity. Ctrl+Shift+Alt+Entf leert das gesamte Raster. Ctrl+Shift+Alt+Pos1 transponiert aktive Noten einen Halbton nach oben; Ctrl+Shift+Alt+Ende einen Halbton nach unten. Ctrl+Shift+Alt+Bild auf transponiert eine Oktave nach oben; Ctrl+Shift+Alt+Bild ab eine Oktave nach unten; Ctrl+Shift+Alt+, verschiebt alle Noten einen Step nach links, Ctrl+Shift+Alt+. einen Step nach rechts (zyklisch); Ctrl+Shift+Alt+W kehrt die Step-Reihenfolge um; Ctrl+Shift+Alt+Rücktaste spiegelt die Velocity aktiver Noten; Ctrl+Shift+Alt+J erzeugt ein leiseres Echo vier Steps später; Ctrl+Shift+Alt+7 betont Viertelnoten im Piano Roll; Ctrl+Shift+Alt+8 humanisiert die Velocity aktiver Noten leicht; Ctrl+Shift+Alt+9 erzeugt einen Velocity-Crescendo-Verlauf; Ctrl+Shift+Alt+6 normalisiert die maximale Velocity auf 90 % und erhält die Dynamikverhältnisse; Ctrl+Shift+Alt+F1 spiegelt die Melodie vertikal innerhalb ihres Tonumfangs; Ctrl+Shift+Alt+F2 erzeugt ein Decrescendo von 100 % auf 35 %; Ctrl+Shift+Alt+F13 betont die Offbeats im Piano Roll; Ctrl+Shift+Alt+: erzeugt eine rhythmische Velocity-Welle über 16 Steps; Ctrl+Shift+Alt+2 ergänzt Oktav-Doubles ohne Originalnoten zu verändern; Ctrl+Shift+Alt+5 erzeugt einen alternierenden Achtelnoten-Akzent im Piano Roll. Ctrl+Shift+Alt+4 glättet Velocity-Sprünge benachbarter aktiver Noten; Ctrl+Shift+Alt+F3 kehrt die Velocity-Dynamik aktiver Noten um; Ctrl+Shift+Alt+F24 quantisiert sie auf vier Dynamikstufen; Ctrl+Shift+Alt+µ quantisiert sie auf acht feinere Dynamikstufen; Ctrl+Shift+Alt+F4 rotiert Velocity-Werte zyklisch je Tonhöhe; Ctrl+Shift+Alt+= verstärkt den Velocity-Kontrast um 25 % um den Mittelwert. Ctrl+Shift+Alt+L verteilt aktive Velocity-Werte gleichmäßig auf den Bereich 25 % bis 85 %. Ctrl+Shift+Alt+F5 komprimiert Velocity-Spitzen oberhalb 65 % im Verhältnis 2:1. Ctrl+Shift+Alt+/ hebt Velocity-Werte aktiver Noten auf mindestens 30 % an. Ctrl+Shift+Alt+3 erzeugt einen schrittweisen Velocity-Decay je Tonhöhe. Ctrl+Shift+Alt+? akzentuiert jede dritte aktive Note je Tonhöhe. Ctrl+Shift+Alt+# erzeugt einen abwechselnden kräftigen und sanften Anschlag je Tonhöhe. Ctrl+Shift+Alt+) formt einen symmetrischen Velocity-Swell über die aktiven Noten jeder Tonhöhe. Ctrl+Shift+Alt+| gleicht die Velocity je Tonhöhe zum eigenen Mittelwert aus. Ctrl+Shift+Alt+F15 betont Viertelnoten im Four-on-the-floor-Muster; Ctrl+Shift+Alt+§ erzeugt einen 3-2-Clave-Groove mit fünf Akzenten pro Takt; Ctrl+Shift+Alt+¶ betont die späten 16tel-Offbeats vor jedem Beat; Ctrl+Shift+Alt+¤ akzentuiert den Backbeat auf Steps 5 und 13. Ctrl+Shift+Alt+M schaltet das Metronom; Ctrl+Shift+Alt+0 setzt das Tempo auf 140 BPM; Ctrl+Shift+Alt+@ erzeugt einen gleichmäßigen Dreier-Puls auf jedem dritten Step; Ctrl+Shift+Alt+{ betont die Achtel-Offbeats auf Steps 3, 7, 11 und 15; Ctrl+Shift+Alt+¦ formt einen gemeinsamen Velocity-Swell über den ganzen Takt; Ctrl+Shift+Alt+° formt einen vierstufigen Velocity-Puls innerhalb jedes Beats; Ctrl+Shift+Alt+¬ gleicht die Velocity sanft über den Tonhöhenbereich aus; Ctrl+Shift+Alt+¡ macht Achtel-Offbeats zu leisen Ghost-Notes; Ctrl+Shift+Alt+¢ begrenzt die Velocity aktiver Noten auf maximal 85 %. Ctrl+Shift+Alt+£ normalisiert die durchschnittliche Velocity aktiver Noten auf 70 % und erhält möglichst die Dynamikverhältnisse. Ctrl+Shift+Alt+¥ komprimiert die Velocity-Dynamik aktiver Noten um 50 % um ihren Mittelwert. Ctrl+Shift+Alt+¨ verstärkt den Velocity-Kontrast aktiver Noten um 50 % um ihren Mittelwert. Ctrl+Shift+Alt+± begrenzt aktive Velocity-Werte auf den Bereich 20 % bis 90 %. Ctrl+Shift+Alt+~ wendet eine sanfte Velocity-Kurve an und hebt mittlere Anschläge an, ohne Maximalwerte zu verändern. Ctrl+Shift+Alt+† quantisiert die Velocity aktiver Noten auf 16 feine Dynamikstufen. Ctrl+Shift+Alt+‡ quantisiert die Velocity aktiver Noten auf 12 Dynamikstufen für einen ausgewogenen Mittelweg zwischen grober und feiner Abstufung. Ctrl+Shift+Alt+‰ quantisiert die Velocity aktiver Noten auf 24 besonders feine Dynamikstufen. Ctrl+Shift+Alt+© betont den ersten Einsatz jeder Tonhöhe um 15 % und senkt den letzten Einsatz um 10 %. Ctrl+Shift+Alt+® betont die mittlere Note jeder Tonhöhenphrase (bei gerader Notenzahl beide mittleren Noten) um 12 %. Ctrl+Shift+Alt+™ senkt die inneren Noten jeder Tonhöhenphrase um 8 %, während erster und letzter Einsatz erhalten bleiben. Ctrl+Shift+Alt+⁂ akzentuiert Wiedereinsätze nach mindestens einem freien Step je Tonhöhe um 10 %. Ctrl+Shift+Alt+« formt die letzten drei Einsätze jeder Tonhöhe als Decrescendo mit 6 %, 12 % und 18 % weniger Velocity. Ctrl+Shift+Alt+· senkt die letzte Note vor jeder Pause je Tonhöhe um 10 % ab. Ctrl+Shift+Alt+¿ betont isolierte Einzelnoten ohne direkt benachbarte Note je Tonhöhe um 8 %. Ctrl+Shift+Alt+⁎ betont Wiedereinsätze nach mindestens zwei freien Steps je Tonhöhe um 15 %. Ctrl+Shift+Alt+✦ betont die zweite Note jedes direkt benachbarten Notenpaars je Tonhöhe um 8 %. Ctrl+Shift+Alt+◆ akzentuiert Wiedereinsätze proportional zur Pausenlänge: +4 % je freiem Step, maximal +20 %. Ctrl+Shift+Alt+※ reduziert Velocity in gleichzeitig gespielten Akkorden um 4 % je zusätzlicher Note, maximal 25 % pro Step. Ctrl+Shift+Alt+∴ senkt aufeinanderfolgende Wiederholungen derselben Tonhöhe stufenweise um 5 % je Fortsetzung, maximal 20 %. Ctrl+Shift+Alt+∵ hebt bei Akkorden Grundton und höchste Stimme um 10 % hervor und senkt Innenstimmen um 5 %. Ctrl+Shift+Alt+∷ komprimiert Velocity-Unterschiede innerhalb jedes Akkords um 30 % und erhält den mittleren Anschlag. Ctrl+Shift+Alt+⁜ hebt aktive Noten unter 55 % um 25 % des Abstands zur 55-%-Schwelle an; lautere Noten bleiben unverändert. Ctrl+Shift+Alt+∺ erweitert Velocity-Abstände innerhalb jedes Akkords um 20 % um den Akkordmittelwert; Ctrl+Shift+Alt+∻ betont nur die tiefste Stimme jedes Mehrklangs um 12 % als Bassanker. Ctrl+Shift+Alt+∼ staffelt die Velocity in Akkorden aufsteigend: +3 % je höhere Stimme, maximal +15 %; Ctrl+Shift+Alt+≋ betont die mittlere Akkordstimme bzw. bei gerader Stimmenzahl beide mittleren Stimmen um 8 %. Ctrl+Shift+Alt+∽ betont ausschließlich die höchste Stimme jedes Mehrklangs um 10 %; Einzelnoten bleiben unverändert. ");
+//         setTooltip("Klicke in das Raster, um MIDI-Noten zu setzen oder zu entfernen. Ctrl+Z macht Piano-Roll-Bearbeitungen rückgängig, Ctrl+Y stellt sie wieder her. Mausrad ändert die Velocity. Ctrl+Shift+Alt+Entf leert das gesamte Raster. Ctrl+Shift+Alt+Pos1 transponiert aktive Noten einen Halbton nach oben; Ctrl+Shift+Alt+Ende einen Halbton nach unten. Ctrl+Shift+Alt+Bild auf transponiert eine Oktave nach oben; Ctrl+Shift+Alt+Bild ab eine Oktave nach unten; Ctrl+Shift+Alt+, verschiebt alle Noten einen Step nach links, Ctrl+Shift+Alt+. einen Step nach rechts (zyklisch); Ctrl+Shift+Alt+W kehrt die Step-Reihenfolge um; Ctrl+Shift+Alt+Rücktaste spiegelt die Velocity aktiver Noten; Ctrl+Shift+Alt+J erzeugt ein leiseres Echo vier Steps später; Ctrl+Shift+Alt+7 betont Viertelnoten im Piano Roll; Ctrl+Shift+Alt+8 humanisiert die Velocity aktiver Noten leicht; Ctrl+Shift+Alt+9 erzeugt einen Velocity-Crescendo-Verlauf; Ctrl+Shift+Alt+6 normalisiert die maximale Velocity auf 90 % und erhält die Dynamikverhältnisse; Ctrl+Shift+Alt+F1 spiegelt die Melodie vertikal innerhalb ihres Tonumfangs; Ctrl+Shift+Alt+F2 erzeugt ein Decrescendo von 100 % auf 35 %; Ctrl+Shift+Alt+F13 betont die Offbeats im Piano Roll; Ctrl+Shift+Alt+: erzeugt eine rhythmische Velocity-Welle über 16 Steps; Ctrl+Shift+Alt+2 ergänzt Oktav-Doubles ohne Originalnoten zu verändern; Ctrl+Shift+Alt+5 erzeugt einen alternierenden Achtelnoten-Akzent im Piano Roll. Ctrl+Shift+Alt+4 glättet Velocity-Sprünge benachbarter aktiver Noten; Ctrl+Shift+Alt+F3 kehrt die Velocity-Dynamik aktiver Noten um; Ctrl+Shift+Alt+F24 quantisiert sie auf vier Dynamikstufen; Ctrl+Shift+Alt+µ quantisiert sie auf acht feinere Dynamikstufen; Ctrl+Shift+Alt+F4 rotiert Velocity-Werte zyklisch je Tonhöhe; Ctrl+Shift+Alt+= verstärkt den Velocity-Kontrast um 25 % um den Mittelwert. Ctrl+Shift+Alt+L verteilt aktive Velocity-Werte gleichmäßig auf den Bereich 25 % bis 85 %. Ctrl+Shift+Alt+F5 komprimiert Velocity-Spitzen oberhalb 65 % im Verhältnis 2:1. Ctrl+Shift+Alt+/ hebt Velocity-Werte aktiver Noten auf mindestens 30 % an. Ctrl+Shift+Alt+3 erzeugt einen schrittweisen Velocity-Decay je Tonhöhe. Ctrl+Shift+Alt+? akzentuiert jede dritte aktive Note je Tonhöhe. Ctrl+Shift+Alt+# erzeugt einen abwechselnden kräftigen und sanften Anschlag je Tonhöhe. Ctrl+Shift+Alt+) formt einen symmetrischen Velocity-Swell über die aktiven Noten jeder Tonhöhe. Ctrl+Shift+Alt+| gleicht die Velocity je Tonhöhe zum eigenen Mittelwert aus. Ctrl+Shift+Alt+F15 betont Viertelnoten im Four-on-the-floor-Muster; Ctrl+Shift+Alt+§ erzeugt einen 3-2-Clave-Groove mit fünf Akzenten pro Takt; Ctrl+Shift+Alt+¶ betont die späten 16tel-Offbeats vor jedem Beat; Ctrl+Shift+Alt+¤ akzentuiert den Backbeat auf Steps 5 und 13. Ctrl+Shift+Alt+M schaltet das Metronom; Ctrl+Shift+Alt+0 setzt das Tempo auf 140 BPM; Ctrl+Shift+Alt+@ erzeugt einen gleichmäßigen Dreier-Puls auf jedem dritten Step; Ctrl+Shift+Alt+{ betont die Achtel-Offbeats auf Steps 3, 7, 11 und 15; Ctrl+Shift+Alt+¦ formt einen gemeinsamen Velocity-Swell über den ganzen Takt; Ctrl+Shift+Alt+° formt einen vierstufigen Velocity-Puls innerhalb jedes Beats; Ctrl+Shift+Alt+¬ gleicht die Velocity sanft über den Tonhöhenbereich aus; Ctrl+Shift+Alt+¡ macht Achtel-Offbeats zu leisen Ghost-Notes; Ctrl+Shift+Alt+¢ begrenzt die Velocity aktiver Noten auf maximal 85 %. Ctrl+Shift+Alt+£ normalisiert die durchschnittliche Velocity aktiver Noten auf 70 % und erhält möglichst die Dynamikverhältnisse. Ctrl+Shift+Alt+¥ komprimiert die Velocity-Dynamik aktiver Noten um 50 % um ihren Mittelwert. Ctrl+Shift+Alt+¨ verstärkt den Velocity-Kontrast aktiver Noten um 50 % um ihren Mittelwert. Ctrl+Shift+Alt+± begrenzt aktive Velocity-Werte auf den Bereich 20 % bis 90 %. Ctrl+Shift+Alt+~ wendet eine sanfte Velocity-Kurve an und hebt mittlere Anschläge an, ohne Maximalwerte zu verändern. Ctrl+Shift+Alt+† quantisiert die Velocity aktiver Noten auf 16 feine Dynamikstufen. Ctrl+Shift+Alt+‡ quantisiert die Velocity aktiver Noten auf 12 Dynamikstufen für einen ausgewogenen Mittelweg zwischen grober und feiner Abstufung. Ctrl+Shift+Alt+‰ quantisiert die Velocity aktiver Noten auf 24 besonders feine Dynamikstufen. Ctrl+Shift+Alt+© betont den ersten Einsatz jeder Tonhöhe um 15 % und senkt den letzten Einsatz um 10 %. Ctrl+Shift+Alt+® betont die mittlere Note jeder Tonhöhenphrase (bei gerader Notenzahl beide mittleren Noten) um 12 %. Ctrl+Shift+Alt+™ senkt die inneren Noten jeder Tonhöhenphrase um 8 %, während erster und letzter Einsatz erhalten bleiben. Ctrl+Shift+Alt+⁂ akzentuiert Wiedereinsätze nach mindestens einem freien Step je Tonhöhe um 10 %. Ctrl+Shift+Alt+« formt die letzten drei Einsätze jeder Tonhöhe als Decrescendo mit 6 %, 12 % und 18 % weniger Velocity. Ctrl+Shift+Alt+· senkt die letzte Note vor jeder Pause je Tonhöhe um 10 % ab. Ctrl+Shift+Alt+¿ betont isolierte Einzelnoten ohne direkt benachbarte Note je Tonhöhe um 8 %. Ctrl+Shift+Alt+⁎ betont Wiedereinsätze nach mindestens zwei freien Steps je Tonhöhe um 15 %. Ctrl+Shift+Alt+✦ betont die zweite Note jedes direkt benachbarten Notenpaars je Tonhöhe um 8 %. Ctrl+Shift+Alt+◆ akzentuiert Wiedereinsätze proportional zur Pausenlänge: +4 % je freiem Step, maximal +20 %. Ctrl+Shift+Alt+※ reduziert Velocity in gleichzeitig gespielten Akkorden um 4 % je zusätzlicher Note, maximal 25 % pro Step. Ctrl+Shift+Alt+∴ senkt aufeinanderfolgende Wiederholungen derselben Tonhöhe stufenweise um 5 % je Fortsetzung, maximal 20 %. Ctrl+Shift+Alt+∵ hebt bei Akkorden Grundton und höchste Stimme um 10 % hervor und senkt Innenstimmen um 5 %. Ctrl+Shift+Alt+∷ komprimiert Velocity-Unterschiede innerhalb jedes Akkords um 30 % und erhält den mittleren Anschlag. Ctrl+Shift+Alt+⁜ hebt aktive Noten unter 55 % um 25 % des Abstands zur 55-%-Schwelle an; lautere Noten bleiben unverändert. Ctrl+Shift+Alt+∺ erweitert Velocity-Abstände innerhalb jedes Akkords um 20 % um den Akkordmittelwert; Ctrl+Shift+Alt+∻ betont nur die tiefste Stimme jedes Mehrklangs um 12 % als Bassanker. Ctrl+Shift+Alt+∼ staffelt die Velocity in Akkorden aufsteigend: +3 % je höhere Stimme, maximal +15 %; Ctrl+Shift+Alt+≋ betont die mittlere Akkordstimme bzw. bei gerader Stimmenzahl beide mittleren Stimmen um 8 %. Ctrl+Shift+Alt+∽ betont ausschließlich die höchste Stimme jedes Mehrklangs um 10 %; Einzelnoten bleiben unverändert. ");
     }
 
     bool isNoteActive(int pitchRow, int step) const
@@ -2286,7 +2286,7 @@ public:
     {
         for (auto& point : points)
             point.store(1.0f);
-        setTooltip("Master-Volume-Automation: Punkte anklicken oder ziehen; rechtsklicken setzt einen Punkt zurück; Doppelklick setzt die gesamte Kurve auf 100 %; Ctrl+Shift+Alt+F5 glättet; F6 setzt auf 100 %; F7 normalisiert den Wertebereich auf 0–100 %; F8 quantisiert auf 10-%-Schritte; F9 kehrt die Kurve um; F10 verschiebt sie zyklisch um einen Step; F11 erhöht den Kurvenkontrast; F12 schaltet Linear/ Smooth um; F13 glättet die Kurve auf ihren aktuellen Mittelwert; F14 reduziert den Kurvenkontrast; F15 glättet die Kurve in zwei Durchläufen stärker; Ctrl+Shift+Alt+; setzt alle Punkte auf den Median der bisherigen Kurve; Ctrl+Shift+Alt+F16 verschiebt die Kurve um acht Steps (halber Zyklus); Ctrl+Shift+Alt+Q quantisiert auf 5-%-Schritte; Ctrl+Shift+Alt+] spiegelt die Kurvenabweichungen am Mittelwert; Ctrl+Shift+Alt+F17 hebt die Kurve zu 25 % Richtung 100 % an; Ctrl+Shift+Alt+F18 formt die Kurve mit Smoothstep; Ctrl+Shift+Alt+F19 senkt alle Werte proportional um 10 %; Ctrl+Shift+Alt+F20 invertiert alle Werte (0↔100 %); Ctrl+Shift+Alt+F21 komprimiert den Kurvenkontrast um 25 %; Ctrl+Shift+Alt+F22 wendet eine Power-Kennlinie mit Exponent 1,5 an; Ctrl+Shift+Alt+F23 wendet ein weiches Sinus-Easing an; Ctrl+Shift+Alt+F24 wendet eine kubische Ease-in-out-S-Kurve an; Ctrl+Shift+Alt+! wendet eine normierte logistische S-Kurve an; Ctrl+Shift+Alt+[ wendet eine exponentielle Ease-out-Kennlinie an; Ctrl+Shift+Alt+} wendet quintisches Smootherstep an; Ctrl+Shift+Alt+~ wendet quadratisches Ease-in an; Ctrl+Shift+Alt+& wendet quadratisches Ease-out an; Ctrl+Shift+Alt+% wendet kubisches Ease-in mit ausgeprägt langsamem Start an; Ctrl+Shift+Alt+^ wendet kubisches Ease-out mit sanfter Annäherung an 100 % an; Ctrl+Shift+Alt+\\ wendet symmetrisches Kosinus-Easing an; Ctrl+Shift+Alt+` quantisiert auf 25-%-Schritte; Ctrl+Shift+Alt+C kopiert die Master-Automationskurve; Ctrl+Shift+Alt+V fügt die zuletzt kopierte Kurve ein; Ctrl+Shift+Alt+< kehrt die zeitliche Reihenfolge der Kurve um");
+// //         setTooltip("Master-Volume-Automation: Punkte anklicken oder ziehen; rechtsklicken setzt einen Punkt zurück; Doppelklick setzt die gesamte Kurve auf 100 %; Ctrl+Shift+Alt+F5 glättet; F6 setzt auf 100 %; F7 normalisiert den Wertebereich auf 0–100 %; F8 quantisiert auf 10-%-Schritte; F9 kehrt die Kurve um; F10 verschiebt sie zyklisch um einen Step; F11 erhöht den Kurvenkontrast; F12 schaltet Linear/ Smooth um; F13 glättet die Kurve auf ihren aktuellen Mittelwert; F14 reduziert den Kurvenkontrast; F15 glättet die Kurve in zwei Durchläufen stärker; Ctrl+Shift+Alt+; setzt alle Punkte auf den Median der bisherigen Kurve; Ctrl+Shift+Alt+F16 verschiebt die Kurve um acht Steps (halber Zyklus); Ctrl+Shift+Alt+Q quantisiert auf 5-%-Schritte; Ctrl+Shift+Alt+] spiegelt die Kurvenabweichungen am Mittelwert; Ctrl+Shift+Alt+F17 hebt die Kurve zu 25 % Richtung 100 % an; Ctrl+Shift+Alt+F18 formt die Kurve mit Smoothstep; Ctrl+Shift+Alt+F19 senkt alle Werte proportional um 10 %; Ctrl+Shift+Alt+F20 invertiert alle Werte (0↔100 %); Ctrl+Shift+Alt+F21 komprimiert den Kurvenkontrast um 25 %; Ctrl+Shift+Alt+F22 wendet eine Power-Kennlinie mit Exponent 1,5 an; Ctrl+Shift+Alt+F23 wendet ein weiches Sinus-Easing an; Ctrl+Shift+Alt+F24 wendet eine kubische Ease-in-out-S-Kurve an; Ctrl+Shift+Alt+! wendet eine normierte logistische S-Kurve an; Ctrl+Shift+Alt+[ wendet eine exponentielle Ease-out-Kennlinie an; Ctrl+Shift+Alt+} wendet quintisches Smootherstep an; Ctrl+Shift+Alt+~ wendet quadratisches Ease-in an; Ctrl+Shift+Alt+& wendet quadratisches Ease-out an; Ctrl+Shift+Alt+% wendet kubisches Ease-in mit ausgeprägt langsamem Start an; Ctrl+Shift+Alt+^ wendet kubisches Ease-out mit sanfter Annäherung an 100 % an; Ctrl+Shift+Alt+\\ wendet symmetrisches Kosinus-Easing an; Ctrl+Shift+Alt+` quantisiert auf 25-%-Schritte; Ctrl+Shift+Alt+C kopiert die Master-Automationskurve; Ctrl+Shift+Alt+V fügt die zuletzt kopierte Kurve ein; Ctrl+Shift+Alt+< kehrt die zeitliche Reihenfolge der Kurve um");
     }
 
     bool undo()
@@ -2970,7 +2970,7 @@ public:
     PlaylistGridComponent()
     {
         setWantsKeyboardFocus(false);
-        setTooltip("Playlist: Clip-Zelle; M = Mute; S = Solo; G = Lane-Pegel; P = Programm; PAN = Panorama; TR = Transposition; CH = MIDI-Kanal (2–16, Klick zum Wechseln)");
+// //         setTooltip("Playlist: Clip-Zelle; M = Mute; S = Solo; G = Lane-Pegel; P = Programm; PAN = Panorama; TR = Transposition; CH = MIDI-Kanal (2–16, Klick zum Wechseln)");
     }
 
     const ClipGrid& getClips() const noexcept { return clips; }
@@ -4784,7 +4784,7 @@ public:
                 ? "Master-Automationskurve umkehren: 100 % wird 0 %, 0 % wird 100 %"
                 : (i == 0 ? "Master-Automation auf 100 % setzen; Ctrl+Shift+Alt+D"
                           : "Master-Automation-Preset anwenden: " + automationPresetNames[i] + (i >= 1 && i <= 4 ? "; Ctrl+Shift+Alt+F" + juce::String(i) : juce::String())));
-            automationPresetButtons[i].onClick = [this, i]
+            automationPresetButtons[i].onClick = [this, i, automationPresetNames]
             {
                 masterAutomation.applyPreset(i);
                 status.setText(i == 4 ? "Master-Automationskurve invertiert"
@@ -5610,6 +5610,7 @@ public:
         state.valid = true;
     }
 
+    private: struct SlotSoundState; public:
     juce::var createSlotSoundObject(const SlotSoundState& state)
     {
         juce::DynamicObject::Ptr obj = new juce::DynamicObject();
@@ -6324,7 +6325,7 @@ public:
                 g.drawVerticalLine((int)sx, waveBounds.getY(), waveBounds.getBottom());
                 g.setColour(juce::Colours::white);
                 g.setFont(11.0f);
-                g.drawText("START", (int)sx + 3, (int)waveBounds.getY(), 48, 14);
+                g.drawText("START", (int)sx + 3, (int)waveBounds.getY(), 48, 14, juce::Justification::left);
             }
             if (finish >= visibleStart && finish <= visibleEnd)
             {
@@ -6333,7 +6334,7 @@ public:
                 g.drawVerticalLine((int)ex, waveBounds.getY(), waveBounds.getBottom());
                 g.setColour(juce::Colours::white);
                 g.setFont(11.0f);
-                g.drawText("END", (int)ex - 36, (int)waveBounds.getY(), 34, 14);
+                g.drawText("END", (int)ex - 36, (int)waveBounds.getY(), 34, 14, juce::Justification::right);
             }
             g.setColour(juce::Colours::lightgrey);
             g.setFont(11.0f);
@@ -8037,7 +8038,7 @@ public:
         {
             const juce::ScopedLock recordingGuard(recordingLock);
             recordingWriter = std::make_unique<juce::AudioFormatWriter::ThreadedWriter>(
-                recordingThread, writer.release(), 32768);
+                writer.release(), recordingThread, 32768);
             recordingActive.store(recordingWriter != nullptr);
         }
 
@@ -8073,6 +8074,7 @@ public:
     }
 
 private:
+    static constexpr int trackCount = 8;
     struct MixerSnapshot
     {
         float master = 0.8f;
@@ -9350,7 +9352,7 @@ private:
                     return;
 
                 juce::var parsed;
-                const auto parseResult = juce::JSON::parse(file, parsed);
+                const auto parseResult = juce::JSON::parse(file.loadFileAsString(), parsed);
                 if (parseResult.failed() || !parsed.isObject())
                 {
                     status.setText("Ungültige Song-Datei", juce::dontSendNotification);
@@ -9684,6 +9686,7 @@ private:
                         envelopeSliders[i].setValue(v, juce::dontSendNotification);
                     }
 
+                bool missingSample = false;
                 const auto sampleFiles = object->getProperty("sampleFiles");
                 // Bei älteren v1-Songs gibt es keine Sample-Liste: vorhandene Samples behalten.
                 if (sampleFiles.isArray() && sampleFiles.getArray()->size() == 4)
@@ -9800,7 +9803,7 @@ private:
                     return;
 
                 juce::var parsed;
-                const auto parseResult = juce::JSON::parse(file, parsed);
+                const auto parseResult = juce::JSON::parse(file.loadFileAsString(), parsed);
                 if (parseResult.failed() || !parsed.isObject())
                 {
                     status.setText("Ungültige Bank-Datei", juce::dontSendNotification);
@@ -10016,7 +10019,7 @@ private:
                     return;
 
                 juce::var parsed;
-                const auto parseResult = juce::JSON::parse(file, parsed);
+                const auto parseResult = juce::JSON::parse(file.loadFileAsString(), parsed);
                 if (parseResult.failed() || !parsed.isObject())
                 {
                     status.setText("Ungültige Pattern-Datei",
@@ -10212,6 +10215,7 @@ private:
                     }
                 }
 
+                bool missingSample = false;
                 const auto sampleFiles = object->getProperty("sampleFiles");
                 for (int row = 0; row < 4; ++row)
                 {
@@ -10282,7 +10286,7 @@ private:
         }
 
         const auto maxLength = (int64_t)(reader->sampleRate * 30.0);
-        const int length = (int)juce::jmin(reader->lengthInSamples, maxLength);
+        const int length = (int)juce::jmin(reader->lengthInSamples, (juce::int64)maxLength);
         const int channels = juce::jlimit(1, 2, (int)reader->numChannels);
         if (length <= 0 || channels <= 0)
         {
@@ -10401,7 +10405,7 @@ private:
                     if (current != nullptr
                         && current->pluginFormatName == candidate->pluginFormatName
                         && current->fileOrIdentifier == candidate->fileOrIdentifier
-                        && current->uid == candidate->uid)
+                        && current->uniqueId == candidate->uniqueId)
                     {
                         alreadyListed = true;
                         break;
